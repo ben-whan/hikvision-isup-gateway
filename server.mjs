@@ -167,6 +167,7 @@ server.headersTimeout = 10000;
 server.requestTimeout = 15000;
 server.listen(port,host,() => {
     media.start();
+    process.send?.({listening: true});
     console.log((demo ? 'Demo at ' : 'Gateway at ')+origin.origin);
 });
 function shutdown() {

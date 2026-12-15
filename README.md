@@ -11,6 +11,21 @@
 
 ## 1. 五分钟本地演示
 
+**通过 Laravel 体验完整链路**。准备 PHP 8.2+（ext-curl）、Composer、Node.js 22.9+ 和 FFmpeg，从同一父目录执行：
+
+```sh
+git clone https://github.com/ben-whan/laravel-hikvision-isup.git
+git clone https://github.com/ben-whan/hikvision-isup-gateway.git
+cd hikvision-isup-gateway
+npm ci
+composer install --working-dir=examples/laravel
+npm run demo:laravel
+```
+
+打开 [Laravel 联调页](http://127.0.0.1:8080)。页面通过 Laravel 插件向网关请求预览地址、JPEG 和对讲会话；实时画面与语音通过网关签发的地址传输。默认使用 FFmpeg 测试图和 G.711 音频回声，无需摄像头或 SDK。启动器为本次运行生成服务端令牌，并在退出时关闭两个进程。8080、9080 应为空闲端口，可分别设置 `LARAVEL_DEMO_PORT`、`PORT`。用 `npm run test:laravel` 可在临时端口自动检查预览、截图及对讲音频往返。
+
+**单独运行网关演示**。
+
 先确认 `node --version`、`npm --version` 和 `ffmpeg -version` 可执行。FFmpeg 需要包含 lavfi、testsrc2 和 MJPEG 编解码器。
 
 ```sh
@@ -69,14 +84,10 @@ npm start -- --local-ui
 
 ## 3. 配套 Laravel 配置
 
-按插件 README 安装 Composer 包，设置以下应用环境变量。将示例域名替换为实际网关域名，并把 `CAMERA_GATEWAY_TOKEN` 设置为网关端配置的同一值。
+按插件 README 安装 Composer 包。将示例地址换成 Laravel 服务器可达的网关根地址，并把 `CAMERA_GATEWAY_TOKEN` 设置为网关端的 `GATEWAY_TOKEN`。当网关的 `CAMERA_NAME` 不是 `front` 时，在 Laravel 配置中将 `CAMERA_GATEWAY_DEVICE` 设为该别名。
 
 ```dotenv
-CAMERA_GATEWAY_PREVIEW="https://gateway.example/cameras/front/{stream}/playback"
-CAMERA_GATEWAY_PREVIEW_FIELD=playback_url
-CAMERA_GATEWAY_SNAPSHOT="https://gateway.example/cameras/front/{stream}/frame"
-CAMERA_GATEWAY_TALK_OPEN="https://gateway.example/cameras/front/{channel}/talk"
-CAMERA_GATEWAY_TALK_CLOSE="https://gateway.example/cameras/front/{channel}/talk/close"
+CAMERA_GATEWAY_URL=https://gateway.example
 CAMERA_GATEWAY_TOKEN=
 ```
 

@@ -1,0 +1,26 @@
+{
+    "name": "ben-whan/isup-integration-demo",
+    "description": "Local Laravel app for the ISUP gateway demo.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0",
+        "ben-whan/laravel-hikvision-isup": "dev-main"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../../laravel-hikvision-isup",
+            "options": {
+                "symlink": false,
+                "versions": {
+                    "ben-whan/laravel-hikvision-isup": "dev-main"
+                }
+            }
+        }
+    ],
+    "config": {
+        "allow-plugins": false
+    }
+}

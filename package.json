@@ -10,6 +10,8 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env server.mjs",
     "demo": "node server.mjs --demo",
+    "demo:laravel": "node examples/laravel/run.mjs",
+    "test:laravel": "node examples/laravel/run.mjs --check",
     "test": "node --test"
   },
   "dependencies": {
